@@ -1,0 +1,13 @@
+diff --git a/app.py b/app.py
+index 4626421..e454053 100644
+--- a/app.py
++++ b/app.py
+@@ -689,6 +689,8 @@ def final_page(last):
+         export = pd.concat([export, pd.DataFrame([bundle])], ignore_index=True)
+     st.download_button('최종 목록 CSV 내려받기', export.to_csv(index=False).encode('utf-8-sig'),
+                        file_name='이어가게_최종목록.csv', mime='text/csv')
++    import merge_csv
++    merge_csv.section(export)  # 이전 CSV 와 합치기 (여러 번 분석한 결과 누적)
+     with st.container(key='page_actions'):
+         left, right = st.columns(2)
+         if left.button('← 처분 계획', use_container_width=True):
